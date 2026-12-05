@@ -99,6 +99,8 @@ export abstract class RuntimeStructuredAgentHost extends OrcaRuntimeWithStartTui
           : {},
       resolveAgentCommandSettings: () => this.requireStore().getSettings(),
       resolveZcodeChatPlanSite: () => this.requireStore().getSettings().zcodePlanSite,
+      resolveZcodeDesktopLoginExchangeEnabled: () =>
+        this.requireStore().getSettings().zcodeDesktopLoginExchangeEnabled === true,
       resolveCodexAccountKind: (home) =>
         resolveStructuredCodexAccountKind(home, this.requireStore().getSettings()),
       bindClaudeRateLimits: (home, accountId) =>
